@@ -1719,3 +1719,274 @@ ul {
     }
 
 }
+/* =========================
+   PROJECTS SECTION
+========================= */
+
+.projects-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 55px;
+}
+
+.section-heading h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.5;
+  margin-top: 15px;
+}
+
+.section-heading h2 span {
+  color: var(--blue);
+}
+
+.section-heading > p {
+  max-width: 370px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.project-card {
+  background: #0c1d33;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 22px;
+  overflow: hidden;
+  transition: transform .4s ease, border-color .4s ease,
+              box-shadow .4s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(142,219,250,.5);
+  box-shadow: 0 25px 55px rgba(0,0,0,.25);
+}
+
+.project-image {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  background: #132944;
+}
+
+.project-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(4,14,28,.8),
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.07);
+}
+
+.project-number {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  color: white;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.project-view {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2;
+  color: white;
+  font-size: 13px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 50px;
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .35s ease;
+}
+
+.project-card:hover .project-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-info {
+  padding: 25px;
+}
+
+.project-category {
+  color: var(--ice);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.project-info h3 {
+  font-size: 21px;
+  margin: 12px 0;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  min-height: 56px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.project-tags span {
+  color: #dce8f8;
+  font-size: 11px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50px;
+  transition: .3s ease;
+}
+
+.project-card:hover .project-tags span {
+  border-color: rgba(142,219,250,.35);
+  background: rgba(54,123,250,.1);
+}
+
+@media (max-width: 950px) {
+  .projects-grid {
+    gap: 20px;
+  }
+
+  .project-image {
+    height: 230px;
+  }
+}
+
+@media (max-width: 700px) {
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-image {
+    height: 250px;
+  }
+
+  .project-view {
+    opacity: 1;
+    transform: none;
+  }
+
+  .project-info p {
+    min-height: auto;
+  }
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(3, 10, 22, .94);
+  backdrop-filter: blur(15px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .35s ease;
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-content {
+  width: min(950px, 100%);
+  text-align: center;
+  transform: scale(.94);
+  transition: .35s ease;
+}
+
+.lightbox.active .lightbox-content {
+  transform: scale(1);
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 20px 80px rgba(0,0,0,.5);
+}
+
+.lightbox-content h3 {
+  color: white;
+  margin-top: 20px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  width: 45px;
+  height: 45px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.lightbox-close:hover {
+  background: var(--blue);
+  transform: rotate(90deg);
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .lightbox {
+    padding: 15px;
+  }
+
+  .lightbox-close {
+    top: 15px;
+    left: 15px;
+  }
+}
