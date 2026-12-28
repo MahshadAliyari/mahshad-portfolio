@@ -375,3 +375,33 @@ document.addEventListener('keydown', (event) => {
     }
 
 });
+
+// ========================================
+// 09. CONTACT FORM
+// ========================================
+
+const contactForm = document.querySelector('#contactForm');
+const formStatus = document.querySelector('#formStatus');
+
+if (contactForm && formStatus) {
+
+    contactForm.addEventListener('submit', (event) => {
+
+        event.preventDefault();
+
+        if (!contactForm.checkValidity()) {
+            contactForm.reportValidity();
+            return;
+        }
+
+        // ارسال آزمایشی؛ هنوز به سرور متصل نیست
+        formStatus.textContent =
+            'پیام شما با موفقیت ثبت شد.';
+
+        formStatus.classList.remove('is-error');
+
+        contactForm.reset();
+
+    });
+
+}

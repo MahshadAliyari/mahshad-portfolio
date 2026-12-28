@@ -513,44 +513,119 @@
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="contact section" id="contact">
-      <div class="container">
+   
+<div class="contact-panel">
 
-        <div class="contact-panel reveal">
-          <div class="contact-main">
-            <span class="section-index">05 / GET IN TOUCH</span>
-            <p class="contact-kicker">HAVE A PROJECT IN MIND?</p>
-            <h2><span>ارتباط با من</span></h2>
-            <p class="contact-description">
-              برای همکاری، فرصت‌های شغلی یا گفت‌وگو درباره طراحی و توسعه وب،
-              خوشحال می‌شوم از شما بشنوم.
-            </p>
+  <!-- متن معرفی فرم -->
+  <div class="contact-main">
+    <span class="section-index">06 / GET IN TOUCH</span>
 
-            <a href="mailto:mahshadayari@gmail.com" class="button button-light">
-              ارسال ایمیل <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+    <p class="contact-kicker">HAVE A PROJECT IN MIND?</p>
 
-          <div class="contact-side" aria-hidden="true">
-            <span class="contact-monogram">MA.</span>
-            <span class="contact-side-caption">LET'S CREATE SOMETHING GOOD.</span>
-          </div>
-        </div>
+    <h2>
+      بیایید ایده‌ات را
+      <span>به واقعیت تبدیل کنیم.</span>
+    </h2>
 
-        <div class="contact-bottom">
-          <div class="social-group">
-            <a href="https://instagram.com/shadiweb.ir" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a href="https://github.com/MahshadAliyari" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="mailto:mahshadayari@gmail.com">Email ↗</a>
-          </div>
+    <p class="contact-description">
+      اگر برای طراحی سایت، همکاری یا شروع یک پروژه ایده‌ای داری،
+      خوشحال می‌شوم درباره‌اش صحبت کنیم.
+      از طریق فرم روبه‌رو پیامت را برای من بفرست.
+    </p>
 
-          <a href="#top" class="back-to-top">بازگشت به بالا ↑</a>
-        </div>
+    <div class="contact-direct">
+      <span class="contact-direct-label">SOCIAL MEDIA</span>
+      <a href="https://instagram.com/shadiweb.ir"
+         target="_blank"
+         rel="noopener noreferrer">
+        Instagram ↗
+      </a>
+    </div>
 
+    <div class="contact-monogram" aria-hidden="true">.MA</div>
+  </div>
+
+  <!-- فرم تماس -->
+  <div class="contact-form-wrapper">
+    <div class="form-heading">
+      <span class="form-kicker">LET'S TALK</span>
+      <h3>پیامت را بنویس</h3>
+      <p>فیلدهای ستاره‌دار الزامی هستند.</p>
+    </div>
+
+    <form id="contactForm" class="contact-form">
+
+      <div class="form-field">
+        <label for="contactName">نام و نام خانوادگی *</label>
+        <input
+          type="text"
+          id="contactName"
+          name="name"
+          placeholder="مثلاً مهسا محمدی"
+          autocomplete="name"
+          minlength="2"
+          maxlength="70"
+          required
+        >
       </div>
-    </section>
-  </main>
+
+      <div class="form-field">
+        <label for="contactEmail">آدرس ایمیل *</label>
+        <input
+          type="email"
+          id="contactEmail"
+          name="email"
+          placeholder="name@example.com"
+          autocomplete="email"
+          maxlength="120"
+          dir="ltr"
+          required
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="contactSubject">موضوع پیام *</label>
+        <input
+          type="text"
+          id="contactSubject"
+          name="subject"
+          placeholder="موضوع همکاری یا پروژه"
+          minlength="3"
+          maxlength="100"
+          required
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="contactMessage">متن پیام *</label>
+        <textarea
+          id="contactMessage"
+          name="message"
+          rows="5"
+          placeholder="درباره ایده یا درخواستت بنویس..."
+          minlength="10"
+          maxlength="1000"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="contact-submit">
+        <span>ارسال پیام</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+
+      <p
+        id="formStatus"
+        class="form-status"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </form>
+  </div>
+
+</div>
+
 
   <!-- Footer -->
   <footer class="site-footer">
