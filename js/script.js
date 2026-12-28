@@ -1,407 +1,345 @@
-
-'use strict';
+"use strict";
 
 // ========================================
 // 01. SELECT ELEMENTS
 // ========================================
 
-const menuToggle = document.querySelector('#menuToggle');
-const navigation = document.querySelector('#primaryNavigation');
-const navigationLinks = document.querySelectorAll('.nav-link');
+const menuToggle = document.querySelector("#menuToggle");
+const navigation = document.querySelector("#primaryNavigation");
+const navigationLinks = document.querySelectorAll(".nav-link");
 
-const progressBar = document.querySelector('#readingProgress');
-const yearElement = document.querySelector('#currentYear');
+const progressBar = document.querySelector("#readingProgress");
+const yearElement = document.querySelector("#currentYear");
 
-const revealElements = document.querySelectorAll('.reveal');
+const revealElements = document.querySelectorAll(".reveal");
 
-const lightbox = document.querySelector('#lightbox');
-const lightboxImage = document.querySelector('#lightboxImage');
-const lightboxTitle = document.querySelector('#lightboxTitle');
-const lightboxClose = document.querySelector('#lightboxClose');
+const lightbox = document.querySelector("#lightbox");
+const lightboxImage = document.querySelector("#lightboxImage");
+const lightboxTitle = document.querySelector("#lightboxTitle");
+const lightboxClose = document.querySelector("#lightboxClose");
+
+const contactForm = document.querySelector("#contactForm");
+const formStatus = document.querySelector("#formStatus");
+
+// ایمیل خودت را اینجا وارد کن
+const CONTACT_EMAIL = "YOUR_EMAIL@example.com";
 
 let lastFocusedElement = null;
-
 
 // ========================================
 // 02. MOBILE NAVIGATION
 // ========================================
 
 function openMenu() {
-    if (!menuToggle || !navigation) return;
+  if (!menuToggle || !navigation) return;
 
-    navigation.classList.add('is-open');
+  navigation.classList.add("is-open");
 
-    menuToggle.setAttribute('aria-expanded', 'true');
-    menuToggle.setAttribute('aria-label', 'بستن منو');
+  menuToggle.setAttribute("aria-expanded", "true");
+  menuToggle.setAttribute("aria-label", "بستن منو");
 }
 
 function closeMenu(returnFocus = false) {
-    if (!menuToggle || !navigation) return;
+  if (!menuToggle || !navigation) return;
 
-    navigation.classList.remove('is-open');
+  navigation.classList.remove("is-open");
 
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'باز کردن منو');
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "باز کردن منو");
 
-    if (returnFocus) {
-        menuToggle.focus();
-    }
+  if (returnFocus) {
+    menuToggle.focus();
+  }
 }
 
 function toggleMenu() {
-    if (!menuToggle) return;
+  if (!menuToggle) return;
 
-    const isOpen =
-        menuToggle.getAttribute('aria-expanded') === 'true';
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
 
-    if (isOpen) {
-        closeMenu();
-    } else {
-        openMenu();
-    }
+  if (isOpen) {
+    closeMenu();
+  } else {
+    openMenu();
+  }
 }
 
 if (menuToggle && navigation) {
+  menuToggle.addEventListener("click", toggleMenu);
 
-    menuToggle.addEventListener('click', toggleMenu);
+  navigationLinks.forEach((link) => {
+    link.addEventListener("click", () => closeMenu());
+  });
 
-    navigationLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-            closeMenu();
-        });
-    });
+  document.addEventListener("click", (event) => {
+    const clickedNavigation = navigation.contains(event.target);
 
-    document.addEventListener('click', (event) => {
-        const clickedNavigation =
-            navigation.contains(event.target);
+    const clickedButton = menuToggle.contains(event.target);
 
-        const clickedButton =
-            menuToggle.contains(event.target);
+    if (!clickedNavigation && !clickedButton) {
+      closeMenu();
+    }
+  });
 
-        if (!clickedNavigation && !clickedButton) {
-            closeMenu();
-        }
-    });
-
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 700) {
-            closeMenu();
-        }
-    });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) {
+      closeMenu();
+    }
+  });
 }
-
 
 // ========================================
 // 03. SCROLL PROGRESS
 // ========================================
 
 function updateScrollProgress() {
-    if (!progressBar) return;
+  if (!progressBar) return;
 
-    const scrollTop = window.scrollY;
+  const scrollTop = window.scrollY;
 
-    const pageHeight =
-        document.documentElement.scrollHeight -
-        window.innerHeight;
+  const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-    const progress = pageHeight > 0
-        ? (scrollTop / pageHeight) * 100
-        : 0;
+  const progress = pageHeight > 0 ? (scrollTop / pageHeight) * 100 : 0;
 
-    progressBar.style.width = `${progress}%`;
+  progressBar.style.width = `${progress}%`;
 }
 
-window.addEventListener(
-    'scroll',
-    updateScrollProgress,
-    { passive: true }
-);
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
 
-window.addEventListener(
-    'resize',
-    updateScrollProgress
-);
+window.addEventListener("resize", updateScrollProgress);
 
 updateScrollProgress();
-
 
 // ========================================
 // 04. ACTIVE NAVIGATION
 // ========================================
 
-const pageSections = document.querySelectorAll(
-    'main section[id]'
-);
+const pageSections = document.querySelectorAll("main section[id]");
 
 function setActiveLink(sectionId) {
-    navigationLinks.forEach((link) => {
+  navigationLinks.forEach((link) => {
+    const isActive = link.getAttribute("href") === `#${sectionId}`;
 
-        const isActive =
-            link.getAttribute('href') === `#${sectionId}`;
+    link.classList.toggle("active", isActive);
 
-        link.classList.toggle('active', isActive);
-
-        if (isActive) {
-            link.setAttribute('aria-current', 'location');
-        } else {
-            link.removeAttribute('aria-current');
-        }
-    });
+    if (isActive) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
 }
 
-if ('IntersectionObserver' in window) {
-
-    const sectionObserver = new IntersectionObserver(
-        (entries) => {
-
-            entries.forEach((entry) => {
-
-                if (entry.isIntersecting) {
-                    setActiveLink(entry.target.id);
-                }
-            });
-        },
-        {
-            rootMargin: '-25% 0px -65% 0px',
-            threshold: 0
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveLink(entry.target.id);
         }
-    );
+      });
+    },
+    {
+      rootMargin: "-25% 0px -65% 0px",
+      threshold: 0,
+    },
+  );
 
-    pageSections.forEach((section) => {
-        sectionObserver.observe(section);
-    });
+  pageSections.forEach((section) => {
+    sectionObserver.observe(section);
+  });
 }
-
 
 // ========================================
 // 05. REVEAL ON SCROLL
 // ========================================
 
 const prefersReducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
+  "(prefers-reduced-motion: reduce)",
 ).matches;
 
-if (
-    'IntersectionObserver' in window &&
-    !prefersReducedMotion
-) {
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+  document.documentElement.classList.add("js-enabled");
 
-    document.documentElement.classList.add('js-enabled');
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
 
-    const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
-
-            entries.forEach((entry) => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add('is-visible');
-
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.12
+          observer.unobserve(entry.target);
         }
-    );
+      });
+    },
+    {
+      threshold: 0.12,
+    },
+  );
 
-    revealElements.forEach((element) => {
-        revealObserver.observe(element);
-    });
-
+  revealElements.forEach((element) => {
+    revealObserver.observe(element);
+  });
 }
-
 
 // ========================================
 // 06. CURRENT YEAR
 // ========================================
 
 if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
+  yearElement.textContent = new Date().getFullYear();
 }
-
 
 // ========================================
 // 07. PROJECT LIGHTBOX
 // ========================================
 
 function openLightbox(button) {
+  if (!lightbox || !lightboxImage || !lightboxTitle || !lightboxClose) {
+    return;
+  }
 
-    if (
-        !lightbox ||
-        !lightboxImage ||
-        !lightboxTitle ||
-        !lightboxClose
-    ) {
-        return;
-    }
+  const imagePath = button.dataset.preview;
+  const imageTitle = button.dataset.title;
 
-    const imagePath = button.dataset.preview;
-    const imageTitle = button.dataset.title;
+  if (!imagePath || !imageTitle) return;
 
-    if (!imagePath || !imageTitle) {
-        return;
-    }
+  lastFocusedElement = button;
 
-    lastFocusedElement = button;
+  lightboxImage.src = imagePath;
+  lightboxImage.alt = imageTitle;
+  lightboxTitle.textContent = imageTitle;
 
-    lightboxImage.src = imagePath;
-    lightboxImage.alt = imageTitle;
-    lightboxTitle.textContent = imageTitle;
+  lightbox.classList.add("active");
+  lightbox.setAttribute("aria-hidden", "false");
 
-    lightbox.classList.add('active');
-    lightbox.setAttribute('aria-hidden', 'false');
+  document.body.classList.add("lightbox-open");
 
-    document.body.classList.add('lightbox-open');
-
-    lightboxClose.focus();
+  lightboxClose.focus();
 }
-
 
 function closeLightbox() {
+  if (!lightbox || !lightbox.classList.contains("active")) {
+    return;
+  }
 
-    if (
-        !lightbox ||
-        !lightbox.classList.contains('active')
-    ) {
-        return;
-    }
+  lightbox.classList.remove("active");
+  lightbox.setAttribute("aria-hidden", "true");
 
-    lightbox.classList.remove('active');
-    lightbox.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove("lightbox-open");
 
-    document.body.classList.remove('lightbox-open');
+  if (lightboxImage) {
+    lightboxImage.removeAttribute("src");
+  }
 
-    if (lightboxImage) {
-        lightboxImage.removeAttribute('src');
-    }
-
-    if (lastFocusedElement) {
-        lastFocusedElement.focus();
-        lastFocusedElement = null;
-    }
+  if (lastFocusedElement) {
+    lastFocusedElement.focus();
+    lastFocusedElement = null;
+  }
 }
 
-
-// Connect project buttons
-
-const projectButtons = document.querySelectorAll('.project-view');
+const projectButtons = document.querySelectorAll(".project-view");
 
 projectButtons.forEach((button) => {
-
-    button.addEventListener('click', () => {
-        openLightbox(button);
-    });
-
+  button.addEventListener("click", () => {
+    openLightbox(button);
+  });
 });
 
-
-// Close button
-
 if (lightboxClose) {
-    lightboxClose.addEventListener(
-        'click',
-        closeLightbox
-    );
+  lightboxClose.addEventListener("click", closeLightbox);
 }
-
-
-// Close by clicking outside the image
 
 if (lightbox) {
-
-    lightbox.addEventListener('click', (event) => {
-
-        if (event.target === lightbox) {
-            closeLightbox();
-        }
-
-    });
-
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
 }
-
 
 // ========================================
 // 08. KEYBOARD ACCESSIBILITY
 // ========================================
 
-document.addEventListener('keydown', (event) => {
-
-    // Close Lightbox with Escape
-    if (
-        event.key === 'Escape' &&
-        lightbox?.classList.contains('active')
-    ) {
-        closeLightbox();
-        return;
+document.addEventListener("keydown", (event) => {
+  // Close with Escape
+  if (event.key === "Escape") {
+    if (lightbox?.classList.contains("active")) {
+      closeLightbox();
+      return;
     }
 
-    // Close Mobile Menu with Escape
-    if (
-        event.key === 'Escape' &&
-        navigation?.classList.contains('is-open')
-    ) {
-        closeMenu(true);
-        return;
+    if (navigation?.classList.contains("is-open")) {
+      closeMenu(true);
     }
+  }
 
-    // Keep keyboard focus inside Lightbox
-    if (
-        event.key === 'Tab' &&
-        lightbox?.classList.contains('active')
-    ) {
-
-        const focusableElements = [
-            lightboxClose
-        ].filter(Boolean);
-
-        if (focusableElements.length === 0) {
-            return;
-        }
-
-        const firstElement = focusableElements[0];
-
-        if (event.shiftKey && document.activeElement === firstElement) {
-            event.preventDefault();
-            firstElement.focus();
-        } else if (
-            !event.shiftKey &&
-            document.activeElement === firstElement
-        ) {
-            event.preventDefault();
-            firstElement.focus();
-        }
-    }
-
+  // Keep focus inside Lightbox
+  if (
+    event.key === "Tab" &&
+    lightbox?.classList.contains("active") &&
+    lightboxClose
+  ) {
+    event.preventDefault();
+    lightboxClose.focus();
+  }
 });
 
 // ========================================
 // 09. CONTACT FORM
 // ========================================
 
-const contactForm = document.querySelector('#contactForm');
-const formStatus = document.querySelector('#formStatus');
-
 if (contactForm && formStatus) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-    contactForm.addEventListener('submit', (event) => {
+    // اعتبارسنجی فرم
+    if (!contactForm.checkValidity()) {
+      contactForm.reportValidity();
+      return;
+    }
 
-        event.preventDefault();
+    // بررسی آدرس ایمیل مقصد
+    if (
+      CONTACT_EMAIL === "YOUR_EMAIL@example.com" ||
+      !CONTACT_EMAIL.includes("@")
+    ) {
+      formStatus.textContent =
+        "ابتدا آدرس ایمیل خودت را در فایل JavaScript وارد کن.";
 
-        if (!contactForm.checkValidity()) {
-            contactForm.reportValidity();
-            return;
-        }
+      formStatus.classList.add("is-error");
+      return;
+    }
 
-        // ارسال آزمایشی؛ هنوز به سرور متصل نیست
-        formStatus.textContent =
-            'پیام شما با موفقیت ثبت شد.';
+    const formData = new FormData(contactForm);
 
-        formStatus.classList.remove('is-error');
+    const name = formData.get("name").trim();
+    const email = formData.get("email").trim();
+    const subject = formData.get("subject").trim();
+    const message = formData.get("message").trim();
 
-        contactForm.reset();
+    // ساخت متن ایمیل
+    const emailBody = `
+نام فرستنده: ${name}
 
-    });
+ایمیل فرستنده: ${email}
 
+موضوع: ${subject}
+
+متن پیام:
+${message}
+        `;
+
+    const mailtoLink =
+      `mailto:${CONTACT_EMAIL}` +
+      `?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(emailBody)}`;
+
+    formStatus.classList.remove("is-error");
+
+    formStatus.textContent = "در حال باز کردن برنامه ایمیل...";
+
+    // باز کردن برنامه ایمیل کاربر
+    window.location.href = mailtoLink;
+  });
 }
