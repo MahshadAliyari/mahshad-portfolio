@@ -21,8 +21,8 @@ const lightboxClose = document.querySelector("#lightboxClose");
 const contactForm = document.querySelector("#contactForm");
 const formStatus = document.querySelector("#formStatus");
 
-// ایمیل خودت را اینجا وارد کن
-const CONTACT_EMAIL = "YOUR_EMAIL@example.com";
+
+const CONTACT_EMAIL = "mahshadayari@gmail.com";
 
 let lastFocusedElement = null;
 
@@ -53,7 +53,7 @@ function closeMenu(returnFocus = false) {
 }
 
 function toggleMenu() {
-  if (!menuToggle) return;
+  if (!menuToggle || !navigation) return;
 
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
 
@@ -73,7 +73,6 @@ if (menuToggle && navigation) {
 
   document.addEventListener("click", (event) => {
     const clickedNavigation = navigation.contains(event.target);
-
     const clickedButton = menuToggle.contains(event.target);
 
     if (!clickedNavigation && !clickedButton) {
@@ -82,7 +81,7 @@ if (menuToggle && navigation) {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 700) {
+    if (window.innerWidth > 760) {
       closeMenu();
     }
   });
@@ -99,12 +98,17 @@ function updateScrollProgress() {
 
   const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-  const progress = pageHeight > 0 ? (scrollTop / pageHeight) * 100 : 0;
+  const progress =
+    pageHeight > 0
+      ? Math.min(100, Math.max(0, (scrollTop / pageHeight) * 100))
+      : 0;
 
   progressBar.style.width = `${progress}%`;
 }
 
-window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("scroll", updateScrollProgress, {
+  passive: true,
+});
 
 window.addEventListener("resize", updateScrollProgress);
 
@@ -158,15 +162,16 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
 
-if ("IntersectionObserver" in window && !prefersReducedMotion) {
-  document.documentElement.classList.add("js-enabled");
-
+if (
+  "IntersectionObserver" in window &&
+  !prefersReducedMotion &&
+  revealElements.length > 0
+) {
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
-
           observer.unobserve(entry.target);
         }
       });
@@ -175,6 +180,8 @@ if ("IntersectionObserver" in window && !prefersReducedMotion) {
       threshold: 0.12,
     },
   );
+
+  document.documentElement.classList.add("js-enabled");
 
   revealElements.forEach((element) => {
     revealObserver.observe(element);
@@ -199,7 +206,7 @@ function openLightbox(button) {
   }
 
   const imagePath = button.dataset.preview;
-  const imageTitle = button.dataset.title;
+  const imageTitle = button.dataset.title || "مشاهده پروژه";
 
   if (!imagePath || !imageTitle) return;
 
@@ -229,6 +236,7 @@ function closeLightbox() {
 
   if (lightboxImage) {
     lightboxImage.removeAttribute("src");
+    lightboxImage.alt = "";
   }
 
   if (lastFocusedElement) {
@@ -262,7 +270,7 @@ if (lightbox) {
 // ========================================
 
 document.addEventListener("keydown", (event) => {
-  // Close with Escape
+  // بستن با Escape
   if (event.key === "Escape") {
     if (lightbox?.classList.contains("active")) {
       closeLightbox();
@@ -274,7 +282,7 @@ document.addEventListener("keydown", (event) => {
     }
   }
 
-  // Keep focus inside Lightbox
+  // مدیریت فوکوس داخل Lightbox
   if (
     event.key === "Tab" &&
     lightbox?.classList.contains("active") &&
@@ -293,19 +301,22 @@ if (contactForm && formStatus) {
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
+    formStatus.classList.remove("is-error");
+    formStatus.textContent = "";
+
     // اعتبارسنجی فرم
     if (!contactForm.checkValidity()) {
       contactForm.reportValidity();
       return;
     }
 
-    // بررسی آدرس ایمیل مقصد
+    // بررسی ایمیل مقصد
     if (
       CONTACT_EMAIL === "YOUR_EMAIL@example.com" ||
       !CONTACT_EMAIL.includes("@")
     ) {
       formStatus.textContent =
-        "ابتدا آدرس ایمیل خودت را در فایل JavaScript وارد کن.";
+        "ابتدا آدرس ایمیل مقصد را در فایل JavaScript وارد کن.";
 
       formStatus.classList.add("is-error");
       return;
@@ -313,33 +324,42 @@ if (contactForm && formStatus) {
 
     const formData = new FormData(contactForm);
 
-    const name = formData.get("name").trim();
-    const email = formData.get("email").trim();
-    const subject = formData.get("subject").trim();
-    const message = formData.get("message").trim();
+    // دریافت امن مقادیر فرم
+    const getFieldValue = (name) => {
+      return String(formData.get(name) ?? "").trim();
+    };
+
+    const name = getFieldValue("name");
+    const email = getFieldValue("email");
+    const subject = getFieldValue("subject");
+    const message = getFieldValue("message");
+
+    // جلوگیری از ارسال اطلاعات ناقص
+    if (!name || !email || !subject || !message) {
+      formStatus.textContent = "لطفاً تمام فیلدهای فرم را تکمیل کن.";
+
+      formStatus.classList.add("is-error");
+      return;
+    }
 
     // ساخت متن ایمیل
-    const emailBody = `
-نام فرستنده: ${name}
-
-ایمیل فرستنده: ${email}
-
-موضوع: ${subject}
-
-متن پیام:
-${message}
-        `;
+    const emailBody = [
+      `نام فرستنده: ${name}`,
+      `ایمیل فرستنده: ${email}`,
+      `موضوع: ${subject}`,
+      "",
+      "متن پیام:",
+      message,
+    ].join("\n");
 
     const mailtoLink =
       `mailto:${CONTACT_EMAIL}` +
       `?subject=${encodeURIComponent(subject)}` +
       `&body=${encodeURIComponent(emailBody)}`;
 
-    formStatus.classList.remove("is-error");
-
     formStatus.textContent = "در حال باز کردن برنامه ایمیل...";
 
-    // باز کردن برنامه ایمیل کاربر
+    // باز کردن برنامه ایمیل
     window.location.href = mailtoLink;
   });
 }

@@ -4,18 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <title>مهشاد علی‌یاری | طراح و توسعه‌دهنده وب</title>
+
     <meta
       name="description"
-      content="پورتفولیوی مهشاد علی‌یاری؛ دانشجوی مهندسی کامپیوتر و طراح وب. مشاهده مهارت‌ها و نمونه‌کارهای طراحی و توسعه وب."
+      content="پورتفولیوی مهشاد علی‌یاری؛ دانشجوی مهندسی کامپیوتر و طراح وب، متخصص طراحی سایت با WordPress و توسعه فرانت‌اند."
     />
 
     <meta name="theme-color" content="#08172B" />
-
     <meta name="author" content="Mahshad Aliyari" />
 
-    <title>مهشاد علی‌یاری | طراح و توسعه‌دهنده وب</title>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="مهشاد علی‌یاری | طراح و توسعه‌دهنده وب"
+    />
+    <meta
+      property="og:description"
+      content="مشاهده مهارت‌ها، پروژه‌ها و نمونه‌کارهای مهشاد علی‌یاری در زمینه طراحی و توسعه وب."
+    />
+    <meta property="og:image" content="images/image.jpeg" />
+    <meta property="og:locale" content="fa_IR" />
 
-    <!-- Fonts -->
+    <!-- Font Optimization -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
@@ -24,7 +36,15 @@
       rel="stylesheet"
     />
 
-    <!-- CSS -->
+    <!-- Preload Hero Image -->
+    <link
+      rel="preload"
+      as="image"
+      href="images/image.jpeg"
+      fetchpriority="high"
+    />
+
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style.css" />
 
     <!-- JavaScript -->
@@ -32,16 +52,12 @@
   </head>
 
   <body>
-    <!-- Reading Progress -->
-    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
-
-    <!-- Skip Link -->
-    <a class="skip-link" href="#mainContent"> رفتن به محتوای اصلی </a>
+    <a class="skip-link" href="#main-content"> رفتن به محتوای اصلی </a>
 
     <!-- Header -->
-    <header class="site-header">
+    <header class="site-header" id="top">
       <div class="container header-inner">
-        <a href="#home" class="brand" aria-label="صفحه اصلی">
+        <a class="brand" href="#home" aria-label="صفحه اصلی">
           <span class="brand-mark">M<span>A</span></span>
           <span class="brand-caption">PERSONAL PORTFOLIO</span>
         </a>
@@ -54,8 +70,8 @@
           aria-expanded="false"
           aria-controls="primaryNavigation"
         >
-          <span></span>
-          <span></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </button>
 
         <nav
@@ -63,28 +79,26 @@
           id="primaryNavigation"
           aria-label="منوی اصلی"
         >
-          <a class="nav-link active" href="#home">خانه</a>
-          <a class="nav-link" href="#about">درباره من</a>
-          <a class="nav-link" href="#skills">مهارت‌ها</a>
-          <a class="nav-link" href="#projects">پروژه‌ها</a>
-          <a class="nav-link" href="#approach">روش کار</a>
-          <a class="nav-link" href="#contact">ارتباط</a>
+          <a href="#home" class="nav-link active" aria-current="page">خانه</a>
+          <a href="#about" class="nav-link">درباره من</a>
+          <a href="#skills" class="nav-link">مهارت‌ها</a>
+          <a href="#projects" class="nav-link">پروژه‌ها</a>
+          <a href="#contact" class="nav-link">ارتباط</a>
         </nav>
 
-        <a href="#contact" class="header-cta">
-          شروع گفتگو
-          <span aria-hidden="true">↗</span>
+        <a class="header-cta" href="#contact">
+          شروع گفتگو <span aria-hidden="true">↗</span>
         </a>
-
-        <div
-          class="reading-progress"
-          id="readingProgress"
-          aria-hidden="true"
-        ></div>
       </div>
+
+      <div
+        class="reading-progress"
+        id="readingProgress"
+        aria-hidden="true"
+      ></div>
     </header>
 
-    <main id="mainContent">
+    <main id="main-content">
       <!-- Hero -->
       <section class="hero section" id="home">
         <div class="hero-grid-pattern" aria-hidden="true"></div>
@@ -92,14 +106,13 @@
         <div class="container hero-layout">
           <div class="hero-copy reveal">
             <div class="eyebrow">
-              <span class="eyebrow-line"></span>
-              HELLO, WORLD. I'M MAHSHAD.
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              <span>HELLO, WORLD. I'M MAHSHAD.</span>
             </div>
 
             <p class="hero-pretitle">
-              طراح وب
-              <span class="accent-dot">/</span>
-              دانشجوی مهندسی کامپیوتر
+              طراح وب <span class="accent-dot">/</span>
+              علاقه‌مند به توسعه نرم‌افزار
             </p>
 
             <h1>
@@ -116,30 +129,28 @@
 
             <div class="hero-actions">
               <a href="#projects" class="button button-primary">
-                دیدن پروژه‌ها
-                <span aria-hidden="true">↗</span>
+                دیدن پروژه‌ها <span aria-hidden="true">↙</span>
               </a>
 
               <a href="#about" class="text-link">
-                بیشتر درباره من
-                <span aria-hidden="true">←</span>
+                بیشتر درباره من <span aria-hidden="true">←</span>
               </a>
             </div>
 
             <div class="hero-meta">
               <div class="meta-item">
-                <strong class="meta-value">06</strong>
-                <span class="meta-label">PROJECTS</span>
+                <span class="meta-value">01</span>
+                <span class="meta-label">DESIGN</span>
               </div>
 
               <div class="meta-item">
-                <strong class="meta-value">08</strong>
-                <span class="meta-label">SKILLS</span>
+                <span class="meta-value">02</span>
+                <span class="meta-label">FRONTEND</span>
               </div>
 
               <div class="meta-item">
-                <strong class="meta-value">01</strong>
-                <span class="meta-label">JOURNEY</span>
+                <span class="meta-value">03</span>
+                <span class="meta-label">WORDPRESS</span>
               </div>
             </div>
           </div>
@@ -152,11 +163,10 @@
 
             <div class="portrait-frame">
               <img
-                src="images/portrait.jpg"
-                alt="تصویر پرتره مهشاد علی‌یاری"
-                width="600"
-                height="800"
+                src="images/image.jpeg"
+                alt="پرتره مهشاد علی‌یاری، طراح و توسعه‌دهنده وب"
                 fetchpriority="high"
+                decoding="async"
               />
 
               <div class="portrait-overlay">
@@ -167,32 +177,31 @@
 
             <div class="portrait-caption">
               <span class="caption-symbol" aria-hidden="true">✳</span>
-              Creative ideas, carefully crafted.
+              <span>Curiosity drives creativity.</span>
             </div>
 
             <span class="portrait-index" aria-hidden="true">MA.</span>
           </div>
         </div>
 
-        <div class="container">
-          <div class="hero-bottom">
-            <span class="scroll-line"></span>
-            SCROLL TO EXPLORE
-          </div>
+        <div class="hero-bottom container">
+          <span>SCROLL TO EXPLORE</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+          <span>TEHRAN / IRAN</span>
         </div>
       </section>
 
       <!-- About -->
       <section class="about section" id="about">
         <div class="container">
-          <div class="section-top">
-            <span class="section-index">01 / ABOUT ME</span>
-            <span class="section-caption">ABOUT / MY STORY</span>
+          <div class="section-top reveal">
+            <span class="section-index">01 / ABOUT</span>
+            <span class="section-caption">A LITTLE ABOUT MYSELF</span>
           </div>
 
           <div class="about-layout">
             <div class="about-heading reveal">
-              <p class="small-kicker">A LITTLE ABOUT ME</p>
+              <p class="small-kicker">WHO I AM</p>
 
               <h2>
                 تکنولوژی برای من،
@@ -204,36 +213,32 @@
 
             <div class="about-text reveal">
               <p class="about-lead">
-                من به ساختن چیزهایی علاقه دارم که هم زیبا باشند و هم مسئله‌ای را
-                حل کنند.
+                از طراحی یک صفحه ساده تا ساخت یک تجربه کامل وب؛ من به جزئیاتی
+                اهمیت می‌دهم که یک محصول دیجیتال را قابل استفاده و به‌یادماندنی
+                می‌کنند.
               </p>
 
               <p>
-                مسیر من از علاقه به تکنولوژی و طراحی شروع شد. در حال حاضر
-                دانشجوی مهندسی کامپیوتر هستم و در کنار تحصیل، روی طراحی و
-                پیاده‌سازی وب‌سایت کار می‌کنم.
+                دانشجوی مهندسی کامپیوتر هستم و مسیرم را با طراحی سایت آغاز
+                کرده‌ام. در کنار WordPress، روی HTML، CSS، JavaScript و
+                TypeScript کار می‌کنم و مفاهیم توسعه سمت سرور با Node.js را یاد
+                می‌گیرم.
               </p>
 
               <p>
-                با HTML، CSS و JavaScript رابط‌های کاربری می‌سازم و با WordPress
-                تجربه طراحی و پیاده‌سازی وب‌سایت‌های مختلف را به دست آورده‌ام.
-              </p>
-
-              <p>
-                برای من هر پروژه فرصتی است برای یادگیری، بهتر فکر کردن و تبدیل
-                یک ایده به تجربه‌ای قابل استفاده.
+                برای من هر پروژه فرصتی است برای یادگیری عمیق‌تر، حل مسئله و بهتر
+                کردن تجربه کاربر.
               </p>
 
               <a href="#contact" class="underlined-link">
-                درباره همکاری صحبت کنیم
-                <span aria-hidden="true">↗</span>
+                درباره همکاری صحبت کنیم <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
 
           <div class="about-bottom-line">
-            <span>CURIOUS BY NATURE</span>
-            <span>ALWAYS LEARNING</span>
+            <span>BASED ON CURIOSITY</span>
+            <span>BUILT WITH PURPOSE</span>
           </div>
         </div>
       </section>
@@ -241,17 +246,17 @@
       <!-- Skills -->
       <section class="skills section" id="skills">
         <div class="container">
-          <div class="section-top">
-            <span class="section-index">02 / MY SKILLS</span>
-            <span class="section-caption">TOOLS / TECHNOLOGIES</span>
+          <div class="section-top reveal">
+            <span class="section-index">02 / TOOLKIT</span>
+            <span class="section-caption">TOOLS I WORK WITH</span>
           </div>
 
           <div class="skills-heading reveal">
             <h2>مهارت‌های <span>من</span></h2>
 
             <p>
-              ابزارهایی که در مسیر طراحی و توسعه وب با آن‌ها کار می‌کنم و در حال
-              یادگیری بیشترشان هستم.
+              ابزارهایی که برای طراحی، توسعه و پیاده‌سازی ایده‌ها از آن‌ها
+              استفاده می‌کنم.
             </p>
           </div>
 
@@ -260,7 +265,7 @@
               <span class="skill-count">01</span>
               <span class="skill-type">STRUCTURE</span>
               <h3>HTML5</h3>
-              <p>Semantic Web Structure</p>
+              <p>Semantic markup & accessibility</p>
               <span class="skill-arrow" aria-hidden="true">↗</span>
             </article>
 
@@ -268,61 +273,61 @@
               <span class="skill-count">02</span>
               <span class="skill-type">STYLING</span>
               <h3>CSS3</h3>
-              <p>Responsive Design</p>
+              <p>Responsive layouts & animations</p>
               <span class="skill-arrow" aria-hidden="true">↗</span>
             </article>
 
             <article class="skill-card reveal">
               <span class="skill-count">03</span>
-              <span class="skill-type">INTERACTION</span>
+              <span class="skill-type">PROGRAMMING</span>
               <h3>JavaScript</h3>
-              <p>Interactive Interfaces</p>
+              <p>DOM & interactive experiences</p>
               <span class="skill-arrow" aria-hidden="true">↗</span>
             </article>
 
             <article class="skill-card reveal">
               <span class="skill-count">04</span>
-              <span class="skill-type">PROGRAMMING</span>
+              <span class="skill-type">TYPED CODE</span>
               <h3>TypeScript</h3>
-              <p>Typed JavaScript</p>
+              <p>Types & structured JavaScript</p>
               <span class="skill-arrow" aria-hidden="true">↗</span>
             </article>
 
             <article class="skill-card reveal">
               <span class="skill-count">05</span>
-              <span class="skill-type">CMS</span>
-              <h3>WordPress</h3>
-              <p>Website Development</p>
+              <span class="skill-type">RUNTIME</span>
+              <h3>Node.js</h3>
+              <p>Node fundamentals & CLI projects</p>
               <span class="skill-arrow" aria-hidden="true">↗</span>
             </article>
 
             <article class="skill-card reveal">
               <span class="skill-count">06</span>
-              <span class="skill-type">FRAMEWORK</span>
-              <h3>Tailwind CSS</h3>
-              <p>Utility-first Styling</p>
+              <span class="skill-type">CMS</span>
+              <h3>WordPress</h3>
+              <p>Website design & customization</p>
               <span class="skill-arrow" aria-hidden="true">↗</span>
             </article>
 
             <article class="skill-card reveal">
               <span class="skill-count">07</span>
-              <span class="skill-type">VERSION CONTROL</span>
-              <h3>Git & GitHub</h3>
-              <p>Version Management</p>
+              <span class="skill-type">CSS FRAMEWORK</span>
+              <h3>Tailwind CSS</h3>
+              <p>Utility-first styling</p>
               <span class="skill-arrow" aria-hidden="true">↗</span>
             </article>
 
             <article class="skill-card reveal">
               <span class="skill-count">08</span>
-              <span class="skill-type">RUNTIME</span>
-              <h3>Node.js</h3>
-              <p>JavaScript Runtime</p>
+              <span class="skill-type">WORKFLOW</span>
+              <h3>Git & GitHub</h3>
+              <p>Version control & collaboration</p>
               <span class="skill-arrow" aria-hidden="true">↗</span>
             </article>
           </div>
 
           <p class="skills-note">
-            مهارت‌ها در حال توسعه‌اند؛ یادگیری و تمرین بخشی از مسیر من است.
+            همیشه در حال یادگیری و توسعه مهارت‌هایم هستم.
           </p>
         </div>
       </section>
@@ -330,37 +335,32 @@
       <!-- Projects -->
       <section class="projects-section section" id="projects">
         <div class="container">
-          <div class="section-top">
+          <div class="section-top reveal">
             <span class="section-index">03 / SELECTED WORKS</span>
-            <span class="section-caption">PROJECTS / 2026</span>
+            <span class="section-caption">A SELECTION OF MY PROJECTS</span>
           </div>
 
           <div class="section-heading reveal">
             <div>
-              <span class="eyebrow">
-                <span class="eyebrow-line"></span>
-                MY RECENT WORK
-              </span>
-
+              <span class="eyebrow">SELECTED WORKS / 2026</span>
               <h2>نمونه‌کارهای <span>من</span></h2>
             </div>
 
             <p>
-              مجموعه‌ای از تجربه‌ها و پروژه‌هایی که در مسیر یادگیری و فعالیت در
-              حوزه طراحی وب روی آن‌ها کار کرده‌ام.
+              مجموعه‌ای از تجربه‌ها و پروژه‌های من در طراحی و توسعه وب؛ از
+              فروشگاه‌های اینترنتی تا وب‌سایت‌های تخصصی.
             </p>
           </div>
 
           <div class="projects-grid">
-            <!-- Jewelry -->
+            <!-- 01 Nafas Beauty -->
             <article class="project-card reveal">
               <div class="project-image">
                 <img
-                  src="images/jewelry.jpg"
-                  alt="تصویر وب‌سایت گالری طلا و جواهرات"
-                  width="700"
-                  height="450"
+                  src="images/beauty.jpeg"
+                  alt="پیش‌نمایش فروشگاه اینترنتی نفیس بیوتی"
                   loading="lazy"
+                  decoding="async"
                 />
 
                 <span class="project-number">01</span>
@@ -368,38 +368,35 @@
                 <button
                   class="project-view"
                   type="button"
-                  data-preview="images/jewelry.jpg"
-                  data-title="گالری طلا و جواهرات"
+                  data-preview="images/beauty.jpeg"
+                  data-title="فروشگاه نفیس بیوتی"
                 >
-                  مشاهده پروژه
-                  <span aria-hidden="true">↗</span>
+                  مشاهده پروژه <span aria-hidden="true">↗</span>
                 </button>
               </div>
 
               <div class="project-info">
-                <span class="project-type">FRONT-END / WEB DESIGN</span>
-                <h3>گالری طلا و جواهرات</h3>
+                <span class="project-category">E-COMMERCE / WORDPRESS</span>
+                <h3>فروشگاه نفیس بیوتی</h3>
                 <p>
-                  طراحی وب‌سایت با تمرکز بر نمایش محصولات، چیدمان بصری و تجربه
-                  کاربری.
+                  طراحی فروشگاه اینترنتی محصولات زیبایی با تمرکز بر تجربه خرید
+                  ساده و نمایش جذاب محصولات.
                 </p>
                 <div class="project-tags">
-                  <span>HTML</span>
-                  <span>CSS</span>
-                  <span>Tailwind CSS</span>
+                  <span>WordPress</span>
+                  <span>WooCommerce</span>
                 </div>
               </div>
             </article>
 
-            <!-- Nafas Beauty -->
+            <!-- 02 Jewelry -->
             <article class="project-card reveal">
               <div class="project-image">
                 <img
-                  src="images/nafas.jpg"
-                  alt="تصویر فروشگاه اینترنتی نفاس بیوتی"
-                  width="700"
-                  height="450"
+                  src="images/gallery.png"
+                  alt="پیش‌نمایش طراحی گالری طلا و جواهرات"
                   loading="lazy"
+                  decoding="async"
                 />
 
                 <span class="project-number">02</span>
@@ -407,38 +404,36 @@
                 <button
                   class="project-view"
                   type="button"
-                  data-preview="images/nafas.jpg"
-                  data-title="فروشگاه اینترنتی نفاس بیوتی"
+                  data-preview="images/gallery.png"
+                  data-title="گالری طلا و جواهرات"
                 >
-                  مشاهده پروژه
-                  <span aria-hidden="true">↗</span>
+                  مشاهده پروژه <span aria-hidden="true">↗</span>
                 </button>
               </div>
 
               <div class="project-info">
-                <span class="project-type">E-COMMERCE / WORDPRESS</span>
-                <h3>فروشگاه اینترنتی نفاس بیوتی</h3>
+                <span class="project-category">FRONT-END / ELEGANT UI</span>
+                <h3>گالری طلا و جواهرات</h3>
                 <p>
-                  طراحی فروشگاه اینترنتی محصولات زیبایی با تمرکز بر نمایش
-                  محصولات و مسیر خرید ساده.
+                  طراحی رابط کاربری ظریف و مدرن برای معرفی و نمایش محصولات طلا و
+                  جواهر.
                 </p>
                 <div class="project-tags">
-                  <span>WordPress</span>
-                  <span>Elementor</span>
-                  <span>WooCommerce</span>
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>Tailwind CSS</span>
                 </div>
               </div>
             </article>
 
-            <!-- Admin Dashboard -->
+            <!-- 03 Dental -->
             <article class="project-card reveal">
               <div class="project-image">
                 <img
-                  src="images/admin-dashboard.jpg"
-                  alt="تصویر داشبورد مدیریتی"
-                  width="700"
-                  height="450"
+                  src="images/dental.png"
+                  alt="پیش‌نمایش وب‌سایت کلینیک دندان‌پزشکی"
                   loading="lazy"
+                  decoding="async"
                 />
 
                 <span class="project-number">03</span>
@@ -446,38 +441,37 @@
                 <button
                   class="project-view"
                   type="button"
-                  data-preview="images/admin-dashboard.jpg"
-                  data-title="داشبورد ادمینی"
+                  data-preview="images/dental.png"
+                  data-title="کلینیک دندان‌پزشکی"
                 >
-                  مشاهده پروژه
-                  <span aria-hidden="true">↗</span>
+                  مشاهده پروژه <span aria-hidden="true">↗</span>
                 </button>
               </div>
 
               <div class="project-info">
-                <span class="project-type">ADMIN PANEL / FRONT-END</span>
-                <h3>داشبورد ادمینی</h3>
+                <span class="project-category">WEB DEVELOPMENT</span>
+                <h3>کلینیک دندان‌پزشکی</h3>
                 <p>
-                  طراحی رابط کاربری پنل مدیریت با تمرکز بر نمایش اطلاعات، ساختار
-                  منظم و دسترسی سریع.
+                  طراحی وب‌سایت معرفی خدمات کلینیک با رابط کاربری مدرن و المان
+                  سه‌بعدی تعاملی.
                 </p>
                 <div class="project-tags">
                   <span>HTML</span>
                   <span>CSS</span>
                   <span>JavaScript</span>
+                  <span>Three.js</span>
                 </div>
               </div>
             </article>
 
-            <!-- Dental -->
+            <!-- 04 Admin Dashboard -->
             <article class="project-card reveal">
               <div class="project-image">
                 <img
-                  src="images/dental.jpg"
-                  alt="تصویر وب‌سایت کلینیک دندان‌پزشکی"
-                  width="700"
-                  height="450"
+                  src="images/admin.png"
+                  alt="پیش‌نمایش داشبورد مدیریتی"
                   loading="lazy"
+                  decoding="async"
                 />
 
                 <span class="project-number">04</span>
@@ -485,38 +479,36 @@
                 <button
                   class="project-view"
                   type="button"
-                  data-preview="images/dental.jpg"
-                  data-title="وب‌سایت کلینیک دندان‌پزشکی"
+                  data-preview="images/admin.png"
+                  data-title="داشبورد ادمینی"
                 >
-                  مشاهده پروژه
-                  <span aria-hidden="true">↗</span>
+                  مشاهده پروژه <span aria-hidden="true">↗</span>
                 </button>
               </div>
 
               <div class="project-info">
-                <span class="project-type">WEB DEVELOPMENT / 3D</span>
-                <h3>کلینیک دندان‌پزشکی</h3>
+                <span class="project-category">ADMIN DASHBOARD</span>
+                <h3>داشبورد ادمینی</h3>
                 <p>
-                  طراحی وب‌سایت معرفی خدمات کلینیک با رابط کاربری مدرن و المان
-                  سه‌بعدی.
+                  طراحی پنل مدیریتی با ساختار منظم برای نمایش اطلاعات و مدیریت
+                  بخش‌های مختلف.
                 </p>
                 <div class="project-tags">
                   <span>HTML</span>
-                  <span>Tailwind CSS</span>
-                  <span>Three.js</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
                 </div>
               </div>
             </article>
 
-            <!-- Arkin -->
+            <!-- 05 Toranj -->
             <article class="project-card reveal">
               <div class="project-image">
                 <img
-                  src="images/arkin.jpg"
-                  alt="تصویر وب‌سایت معماری و بازسازی ارکین"
-                  width="700"
-                  height="450"
+                  src="images/toranj.png"
+                  alt="پیش‌نمایش فروشگاه اینترنتی فرش ترنج"
                   loading="lazy"
+                  decoding="async"
                 />
 
                 <span class="project-number">05</span>
@@ -524,20 +516,56 @@
                 <button
                   class="project-view"
                   type="button"
-                  data-preview="images/arkin.jpg"
-                  data-title="وب‌سایت معماری و بازسازی ارکین"
+                  data-preview="images/toranj.png"
+                  data-title="فروشگاه فرش ترنج"
                 >
-                  مشاهده پروژه
-                  <span aria-hidden="true">↗</span>
+                  مشاهده پروژه <span aria-hidden="true">↗</span>
                 </button>
               </div>
 
               <div class="project-info">
-                <span class="project-type">ARCHITECTURE / WORDPRESS</span>
-                <h3>معماری و بازسازی ارکین</h3>
+                <span class="project-category">E-COMMERCE / FRONT-END</span>
+                <h3>فروشگاه فرش ترنج</h3>
                 <p>
-                  طراحی وب‌سایت معرفی خدمات معماری، بازسازی و نمایش پروژه‌های
-                  اجرایی.
+                  طراحی فروشگاه اینترنتی با تمرکز بر معرفی محصولات و ایجاد تجربه
+                  کاربری مناسب.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 06 Arkin -->
+            <article class="project-card reveal">
+              <div class="project-image">
+                <img
+                  src="images/arkin.png"
+                  alt="پیش‌نمایش وب‌سایت معماری و بازسازی آرکین"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <span class="project-number">06</span>
+
+                <button
+                  class="project-view"
+                  type="button"
+                  data-preview="images/arkin.png"
+                  data-title="معماری و بازسازی آرکین"
+                >
+                  مشاهده پروژه <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+
+              <div class="project-info">
+                <span class="project-category">ARCHITECTURE / WORDPRESS</span>
+                <h3>معماری و بازسازی آرکین</h3>
+                <p>
+                  طراحی وب‌سایت معرفی خدمات معماری و بازسازی با تمرکز بر هویت
+                  بصری و نمایش پروژه‌ها.
                 </p>
                 <div class="project-tags">
                   <span>WordPress</span>
@@ -547,134 +575,83 @@
                 </div>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
 
-            <!-- Toranj -->
-            <article class="project-card reveal">
-              <div class="project-image">
-                <img
-                  src="images/toranj.jpg"
-                  alt="تصویر فروشگاه اینترنتی فرش ترنج"
-                  width="700"
-                  height="450"
-                  loading="lazy"
-                />
+      <!-- Approach -->
+      <section class="approach section" id="approach">
+        <div class="container approach-layout">
+          <div class="approach-heading reveal">
+            <span class="section-index">04 / MY APPROACH</span>
 
-                <span class="project-number">06</span>
+            <h2>
+              هر پروژه با
+              <span>یک سؤال شروع می‌شود.</span>
+            </h2>
+          </div>
 
-                <button
-                  class="project-view"
-                  type="button"
-                  data-preview="images/toranj.jpg"
-                  data-title="فروشگاه اینترنتی فرش ترنج"
-                >
-                  مشاهده پروژه
-                  <span aria-hidden="true">↗</span>
-                </button>
+          <div class="approach-steps">
+            <article class="approach-step reveal">
+              <span>01</span>
+              <div>
+                <h3>درک مسئله</h3>
+                <p>شناخت نیاز کاربر و هدف پروژه.</p>
               </div>
+            </article>
 
-              <div class="project-info">
-                <span class="project-type">E-COMMERCE / WORDPRESS</span>
-                <h3>فروشگاه اینترنتی فرش ترنج</h3>
-                <p>
-                  طراحی فروشگاه اینترنتی فرش با تمرکز بر معرفی محصولات،
-                  دسته‌بندی و تجربه خرید.
-                </p>
-                <div class="project-tags">
-                  <span>WordPress</span>
-                  <span>WooCommerce</span>
-                  <span>Elementor</span>
-                </div>
+            <article class="approach-step reveal">
+              <span>02</span>
+              <div>
+                <h3>طراحی ساختار</h3>
+                <p>تبدیل ایده به ساختار قابل اجرا.</p>
+              </div>
+            </article>
+
+            <article class="approach-step reveal">
+              <span>03</span>
+              <div>
+                <h3>پیاده‌سازی</h3>
+                <p>ساخت، آزمایش و بهبود تجربه کاربری.</p>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Work Process -->
-      <section class="approach section" id="approach">
-        <div class="container">
-          <div class="section-top">
-            <span class="section-index">04 / WORK PROCESS</span>
-            <span class="section-caption">MY APPROACH</span>
-          </div>
-
-          <div class="approach-layout">
-            <div class="approach-heading reveal">
-              <p class="small-kicker">HOW I WORK</p>
-
-              <h2>
-                هر پروژه با
-                <span>یک سؤال شروع می‌شود.</span>
-              </h2>
-            </div>
-
-            <div class="approach-steps reveal">
-              <article class="approach-step">
-                <span>01</span>
-                <div>
-                  <h3>درک مسئله</h3>
-                  <p>ابتدا نیاز پروژه و هدف اصلی آن را بررسی می‌کنم.</p>
-                </div>
-              </article>
-
-              <article class="approach-step">
-                <span>02</span>
-                <div>
-                  <h3>طراحی ساختار</h3>
-                  <p>
-                    برای محتوا، رابط کاربری و تجربه کاربر ساختار مناسبی در نظر
-                    می‌گیرم.
-                  </p>
-                </div>
-              </article>
-
-              <article class="approach-step">
-                <span>03</span>
-                <div>
-                  <h3>پیاده‌سازی و بررسی</h3>
-                  <p>
-                    طرح را پیاده‌سازی می‌کنم و نمایش آن را در اندازه‌های مختلف
-                    بررسی می‌کنم.
-                  </p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- Contact -->
-      <section class="contact section" id="contact">
+      <section class="contact-section section" id="contact">
         <div class="container">
           <div class="contact-panel">
             <div class="contact-main">
-              <span class="section-index"> 05 / GET IN TOUCH </span>
+              <span class="section-index">05 / GET IN TOUCH</span>
 
               <p class="contact-kicker">HAVE A PROJECT IN MIND?</p>
 
-              <h2>
+              <h2 id="contactTitle">
                 بیایید ایده‌ات را
                 <span>به واقعیت تبدیل کنیم.</span>
               </h2>
 
               <p class="contact-description">
                 اگر برای طراحی سایت، همکاری یا شروع یک پروژه ایده‌ای داری،
-                خوشحال می‌شوم درباره‌اش صحبت کنیم.
+                خوشحال می‌شوم درباره‌اش صحبت کنیم. از طریق فرم روبه‌رو پیامت را
+                برای من بفرست.
               </p>
 
               <div class="contact-direct">
-                <span class="contact-direct-label"> SOCIAL MEDIA </span>
+                <span class="contact-direct-label">SOCIAL MEDIA</span>
 
                 <a
                   href="https://instagram.com/shadiweb.ir"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  ↗ Instagram
+                  Instagram ↗
                 </a>
               </div>
 
-              <div class="contact-monogram" aria-hidden="true">MA.</div>
+              <div class="contact-monogram" aria-hidden="true">.MA</div>
             </div>
 
             <div class="contact-form-wrapper">
@@ -684,14 +661,9 @@
                 <p>فیلدهای ستاره‌دار الزامی هستند.</p>
               </div>
 
-              <form
-                id="contactForm"
-                class="contact-form"
-                action="#"
-                method="post"
-              >
+              <form id="contactForm" class="contact-form">
                 <div class="form-field">
-                  <label for="contactName"> نام و نام خانوادگی * </label>
+                  <label for="contactName">نام و نام خانوادگی *</label>
 
                   <input
                     type="text"
@@ -706,7 +678,7 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="contactEmail"> آدرس ایمیل * </label>
+                  <label for="contactEmail">آدرس ایمیل *</label>
 
                   <input
                     type="email"
@@ -721,7 +693,7 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="contactSubject"> موضوع پیام * </label>
+                  <label for="contactSubject">موضوع پیام *</label>
 
                   <input
                     type="text"
@@ -735,7 +707,7 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="contactMessage"> متن پیام * </label>
+                  <label for="contactMessage">متن پیام *</label>
 
                   <textarea
                     id="contactMessage"
@@ -762,25 +734,24 @@
               </form>
             </div>
           </div>
-
-          <div class="contact-bottom">
-            <div class="social-group">
-              <a
-                href="https://instagram.com/shadiweb.ir"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Instagram ↗
-              </a>
-            </div>
-
-            <a href="#home" class="back-to-top"> بازگشت به بالا ↑ </a>
-          </div>
         </div>
       </section>
     </main>
 
-    <!-- Lightbox -->
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="#top" class="footer-brand" aria-label="بازگشت به ابتدای صفحه">
+          MA
+        </a>
+
+        <p>Designed & Developed by Mahshad Aliyari</p>
+
+        <span> © <span id="currentYear"></span> </span>
+      </div>
+    </footer>
+
+    <!-- Project Image Lightbox -->
     <div
       class="lightbox"
       id="lightbox"
@@ -788,38 +759,22 @@
       aria-modal="true"
       aria-labelledby="lightboxTitle"
       aria-hidden="true"
-      inert
+      tabindex="-1"
     >
+      <button
+        class="lightbox-close"
+        id="lightboxClose"
+        type="button"
+        aria-label="بستن تصویر"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+
       <div class="lightbox-content">
-        <button
-          class="lightbox-close"
-          id="lightboxClose"
-          type="button"
-          aria-label="بستن تصویر"
-        >
-          &times;
-        </button>
+        <img id="lightboxImage" alt="" decoding="async" />
 
-        <img id="lightboxImage" src="" alt="" width="1200" height="800" />
-
-        <h2 id="lightboxTitle">تصویر پروژه</h2>
+        <h2 id="lightboxTitle"></h2>
       </div>
     </div>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>
-          <span id="currentYear">2026</span>
-          ©
-        </span>
-
-        <p>Designed & Developed by Mahshad Aliyari</p>
-
-        <a href="#home" class="footer-brand" aria-label="بازگشت به صفحه اصلی">
-          MA
-        </a>
-      </div>
-    </footer>
   </body>
 </html>
