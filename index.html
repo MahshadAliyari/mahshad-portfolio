@@ -1,169 +1,251 @@
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-        content="پورتفولیوی مهشاد علی یاری، طراح وب و دانشجوی مهندسی کامپیوتر.">
+    <meta
+        name="description"
+        content="پورتفولیوی مهشاد علی یاری؛ دانشجوی مهندسی کامپیوتر، طراح وب و توسعه‌دهنده در مسیر یادگیری."
+    >
 
-    <meta name="theme-color" content="#090914">
+    <meta name="theme-color" content="#08172B">
 
-    <title>Mahshad Aliyari | Creative Developer</title>
+    <title>Mahshad Aliyari — Web Designer & Developer</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/app.js" defer></script>
 </head>
 
 <body>
 
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+
     <!-- Header -->
+    <header class="site-header" id="top">
 
-    <header class="header">
+        <div class="container header-inner">
 
-        <a href="#home" class="logo" aria-label="صفحه اصلی">
-            MA<span>.</span>
-        </a>
+            <a class="brand" href="#top" aria-label="صفحه اصلی">
+                <span class="brand-mark">M<span>A</span></span>
+                <span class="brand-caption">PERSONAL PORTFOLIO</span>
+            </a>
 
-        <nav class="navigation" aria-label="منوی اصلی">
-            <a href="#home">خانه</a>
-            <a href="#about">درباره من</a>
-            <a href="#skills">مهارت‌ها</a>
-            <a href="#projects">پروژه‌ها</a>
-        </nav>
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="باز کردن منو"
+                aria-expanded="false"
+                aria-controls="primaryNavigation"
+            >
+                <span></span>
+                <span></span>
+            </button>
 
-        <a href="#contact" class="header-button">
-            Let's Talk <span>↗</span>
-        </a>
+            <nav
+                class="primary-navigation"
+                id="primaryNavigation"
+                aria-label="منوی اصلی"
+            >
+                <a href="#home" class="nav-link active">خانه</a>
+                <a href="#about" class="nav-link">درباره من</a>
+                <a href="#skills" class="nav-link">مهارت‌ها</a>
+                <a href="#projects" class="nav-link">پروژه‌ها</a>
+                <a href="#contact" class="nav-link">ارتباط</a>
+            </nav>
+
+            <a class="header-cta" href="#contact">
+                <span>شروع گفتگو</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+
+        </div>
+
+        <div class="reading-progress" id="readingProgress"></div>
 
     </header>
 
 
-    <main>
+    <main id="main-content">
 
         <!-- Hero -->
+        <section class="hero section" id="home">
 
-        <section class="hero" id="home">
+            <div class="hero-grid-pattern" aria-hidden="true"></div>
 
-            <div class="hero-content">
+            <div class="container hero-layout">
 
-                <div class="availability">
-                    <span class="status-dot"></span>
-                    OPEN TO NEW OPPORTUNITIES
+                <div class="hero-copy reveal">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        <span>HELLO, WORLD. I'M MAHSHAD.</span>
+                    </div>
+
+                    <p class="hero-pretitle">
+                        طراح وب
+                        <span class="accent-dot">/</span>
+                        علاقه‌مند به توسعه نرم‌افزار
+                    </p>
+
+                    <h1>
+                        ایده‌ها را
+                        <span class="headline-outline">به تجربه</span>
+                        <span class="headline-accent">تبدیل می‌کنم.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        من مهشاد علی یاری هستم؛ دانشجوی مهندسی کامپیوتر
+                        و فعال در حوزه طراحی وب. به ساخت تجربه‌های دیجیتال
+                        ساده، دقیق و کاربردی علاقه دارم.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="#projects" class="button button-primary">
+                            دیدن پروژه‌ها
+                            <span aria-hidden="true">↙</span>
+                        </a>
+
+                        <a href="#about" class="text-link">
+                            بیشتر درباره من
+                            <span aria-hidden="true">←</span>
+                        </a>
+
+                    </div>
+
+                    <div class="hero-meta">
+
+                        <div class="meta-item">
+                            <span class="meta-value">01</span>
+                            <span class="meta-label">DESIGN</span>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-value">02</span>
+                            <span class="meta-label">FRONTEND</span>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-value">03</span>
+                            <span class="meta-label">WORDPRESS</span>
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <span class="hero-label">
-                    HELLO, I'M MAHSHAD
-                </span>
 
-                <h1>
-                    طراحی می‌کنم،
-                    <span>توسعه می‌دم.</span>
-                </h1>
+                <div class="hero-portrait reveal">
 
-                <p class="hero-description">
-                    من مهشاد علی یاری هستم؛ دانشجوی مهندسی کامپیوتر
-                    و طراح وب. علاقه‌مند به خلق تجربه‌های دیجیتال
-                    مدرن، کاربردی و متفاوت.
-                </p>
+                    <div class="portrait-topline">
+                        <span>SELECTED IDENTITY</span>
+                        <span>01 — 04</span>
+                    </div>
 
-                <div class="hero-actions">
+                    <div class="portrait-frame">
 
-                    <a href="#projects" class="primary-button">
-                        مشاهده پروژه‌ها
-                        <span>↗</span>
-                    </a>
+                        <img
+                            src="images/portrait.jpg"
+                            alt="پرتره مهشاد علی یاری"
+                            fetchpriority="high"
+                        >
 
-                    <a href="#contact" class="text-button">
-                        ارتباط با من
-                    </a>
+                        <div class="portrait-overlay">
+                            <span>MAHSHAD ALIYARI</span>
+                            <span>WEB DESIGN / DEVELOPMENT</span>
+                        </div>
 
-                </div>
+                    </div>
 
-                <div class="hero-meta">
-                    <span>WEB DESIGN</span>
-                    <span>FRONTEND DEVELOPMENT</span>
-                    <span>WORDPRESS</span>
+                    <div class="portrait-caption">
+                        <span class="caption-symbol">✳</span>
+                        <span>Curiosity drives creativity.</span>
+                    </div>
+
+                    <span class="portrait-index" aria-hidden="true">MA.</span>
+
                 </div>
 
             </div>
 
-
-            <div class="hero-visual">
-
-                <div class="visual-glow"></div>
-
-                <div class="portrait-frame">
-
-                    <img
-                        src="images/portrait.jpg"
-                        alt="پرتره مهشاد علی یاری"
-                    >
-
-                </div>
-
-                <div class="floating-card">
-                    <span class="card-icon">✳</span>
-
-                    <div>
-                        <strong>Creative Mind</strong>
-                        <small>Design & Development</small>
-                    </div>
-                </div>
-
-                <div class="visual-number">
-                    01 / 04
-                </div>
-
-                <span class="visual-decoration">
-                    MA.
-                </span>
-
+            <div class="hero-bottom container">
+                <span>SCROLL TO EXPLORE</span>
+                <span class="scroll-line"></span>
+                <span>TEHRAN / IRAN</span>
             </div>
 
         </section>
 
 
         <!-- About -->
-
         <section class="about section" id="about">
 
-            <div class="section-top">
-                <span class="section-index">01 — ABOUT ME</span>
-                <span class="section-line"></span>
-            </div>
+            <div class="container">
 
-            <div class="about-grid">
+                <div class="section-top reveal">
+                    <span class="section-index">01 / ABOUT</span>
+                    <span class="section-caption">A LITTLE ABOUT MYSELF</span>
+                </div>
 
-                <h2>
-                    فراتر از کدنویسی،
-                    <span>خلق تجربه.</span>
-                </h2>
+                <div class="about-layout">
 
-                <div class="about-description">
+                    <div class="about-heading reveal">
 
-                    <p>
-                        من مهشاد هستم؛ دانشجوی مهندسی کامپیوتر
-                        و علاقه‌مند به طراحی و توسعه وب.
-                    </p>
+                        <p class="small-kicker">WHO I AM</p>
 
-                    <p>
-                        تمرکز من روی ترکیب طراحی بصری، تجربه کاربری
-                        و تکنولوژی برای ساخت وب‌سایت‌هایی است که
-                        هم زیبا باشند و هم عملکرد مناسبی داشته باشند.
-                    </p>
+                        <h2>
+                            تکنولوژی برای من،
+                            <span>فرصت ساختن است.</span>
+                        </h2>
 
-                    <a href="#contact" class="inline-link">
-                        بیشتر با من آشنا شوید ↗
-                    </a>
+                        <span class="heading-decoration">✳</span>
 
+                    </div>
+
+                    <div class="about-text reveal">
+
+                        <p class="about-lead">
+                            از طراحی یک صفحه ساده تا ساخت یک تجربه کامل وب؛
+                            من به جزئیاتی اهمیت می‌دهم که یک محصول دیجیتال
+                            را قابل استفاده و به‌یادماندنی می‌کنند.
+                        </p>
+
+                        <p>
+                            دانشجوی مهندسی کامپیوتر هستم و مسیرم را با طراحی
+                            سایت آغاز کرده‌ام. در کنار WordPress، روی HTML،
+                            CSS، JavaScript و TypeScript کار می‌کنم و
+                            مفاهیم توسعه سمت سرور با Node.js را یاد می‌گیرم.
+                        </p>
+
+                        <p>
+                            برای من هر پروژه فرصتی است برای یادگیری عمیق‌تر،
+                            حل مسئله و بهتر کردن تجربه کاربر.
+                        </p>
+
+                        <a href="#contact" class="underlined-link">
+                            درباره همکاری صحبت کنیم
+                            <span aria-hidden="true">↗</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="about-bottom-line">
+                    <span>BASED ON CURIOSITY</span>
+                    <span>BUILT WITH PURPOSE</span>
                 </div>
 
             </div>
@@ -172,56 +254,101 @@
 
 
         <!-- Skills -->
-
         <section class="skills section" id="skills">
 
-            <div class="section-top">
-                <span class="section-index">02 — MY SKILLS</span>
-                <span class="section-line"></span>
-            </div>
+            <div class="container">
 
-            <div class="section-heading">
-                <span>WHAT I WORK WITH</span>
-                <h2>ابزارها و مهارت‌های من</h2>
-            </div>
+                <div class="section-top reveal">
+                    <span class="section-index">02 / TOOLKIT</span>
+                    <span class="section-caption">TOOLS I WORK WITH</span>
+                </div>
 
-            <div class="skills-grid">
+                <div class="skills-heading reveal">
 
-                <article class="skill-card">
-                    <span>01</span>
-                    <h3>HTML5</h3>
-                    <p>Semantic & Accessible Structure</p>
-                </article>
+                    <h2>
+                        جعبه ابزار
+                        <span>من.</span>
+                    </h2>
 
-                <article class="skill-card">
-                    <span>02</span>
-                    <h3>CSS3</h3>
-                    <p>Modern Styling & Responsive Design</p>
-                </article>
+                    <p>
+                        ابزارهایی که برای طراحی، توسعه و پیاده‌سازی
+                        ایده‌ها از آن‌ها استفاده می‌کنم.
+                    </p>
 
-                <article class="skill-card">
-                    <span>03</span>
-                    <h3>JavaScript</h3>
-                    <p>Interactive Web Experiences</p>
-                </article>
+                </div>
 
-                <article class="skill-card">
-                    <span>04</span>
-                    <h3>WordPress</h3>
-                    <p>Website Design & Development</p>
-                </article>
 
-                <article class="skill-card">
-                    <span>05</span>
-                    <h3>Tailwind CSS</h3>
-                    <p>Utility-First CSS Framework</p>
-                </article>
+                <div class="skills-grid">
 
-                <article class="skill-card">
-                    <span>06</span>
-                    <h3>Git & GitHub</h3>
-                    <p>Version Control & Collaboration</p>
-                </article>
+                    <article class="skill-card reveal">
+                        <span class="skill-count">01</span>
+                        <span class="skill-type">STRUCTURE</span>
+                        <h3>HTML5</h3>
+                        <p>Semantic markup & accessibility</p>
+                        <span class="skill-arrow">↗</span>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <span class="skill-count">02</span>
+                        <span class="skill-type">STYLING</span>
+                        <h3>CSS3</h3>
+                        <p>Responsive layouts & animations</p>
+                        <span class="skill-arrow">↗</span>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <span class="skill-count">03</span>
+                        <span class="skill-type">PROGRAMMING</span>
+                        <h3>JavaScript</h3>
+                        <p>DOM & interactive experiences</p>
+                        <span class="skill-arrow">↗</span>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <span class="skill-count">04</span>
+                        <span class="skill-type">TYPED CODE</span>
+                        <h3>TypeScript</h3>
+                        <p>Types & structured JavaScript</p>
+                        <span class="skill-arrow">↗</span>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <span class="skill-count">05</span>
+                        <span class="skill-type">RUNTIME</span>
+                        <h3>Node.js</h3>
+                        <p>Node fundamentals & CLI projects</p>
+                        <span class="skill-arrow">↗</span>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <span class="skill-count">06</span>
+                        <span class="skill-type">CMS</span>
+                        <h3>WordPress</h3>
+                        <p>Website design & customization</p>
+                        <span class="skill-arrow">↗</span>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <span class="skill-count">07</span>
+                        <span class="skill-type">CSS FRAMEWORK</span>
+                        <h3>Tailwind CSS</h3>
+                        <p>Utility-first styling</p>
+                        <span class="skill-arrow">↗</span>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <span class="skill-count">08</span>
+                        <span class="skill-type">WORKFLOW</span>
+                        <h3>Git & GitHub</h3>
+                        <p>Version control & collaboration</p>
+                        <span class="skill-arrow">↗</span>
+                    </article>
+
+                </div>
+
+                <p class="skills-note">
+                    همیشه در حال یادگیری و توسعه مهارت‌هایم هستم.
+                </p>
 
             </div>
 
@@ -229,119 +356,213 @@
 
 
         <!-- Projects -->
-
         <section class="projects section" id="projects">
 
-            <div class="section-top">
-                <span class="section-index">03 — SELECTED WORKS</span>
-                <span class="section-line"></span>
-            </div>
+            <div class="container">
 
-            <div class="section-heading projects-heading">
-
-                <div>
-                    <span>MY RECENT PROJECTS</span>
-                    <h2>پروژه‌های منتخب</h2>
+                <div class="section-top reveal">
+                    <span class="section-index">03 / SELECTED WORK</span>
+                    <span class="section-caption">A FEW THINGS I'VE BUILT</span>
                 </div>
 
-                <p>
-                    بخشی از تجربه‌ها و پروژه‌هایی که
-                    در مسیر طراحی و توسعه وب انجام داده‌ام.
-                </p>
+                <div class="projects-heading reveal">
+
+                    <div>
+                        <h2>
+                            کارهایی که
+                            <span>ساخته‌ام.</span>
+                        </h2>
+
+                        <p>
+                            هر پروژه، بخشی از مسیر یادگیری و تجربه من است.
+                        </p>
+                    </div>
+
+                    <span class="project-total">03 PROJECTS</span>
+
+                </div>
+
+
+                <div class="projects-list">
+
+                    <article class="project-card reveal">
+
+                        <div class="project-visual">
+
+                            <img
+                                src="images/nafas.jpg"
+                                alt="تصویر پروژه فروشگاه اینترنتی نفس"
+                                loading="lazy"
+                            >
+
+                            <span class="project-number">01</span>
+
+                            <span class="project-visual-label">
+                                E-COMMERCE / 2026
+                            </span>
+
+                        </div>
+
+                        <div class="project-details">
+
+                            <div class="project-meta">
+                                <span>WORDPRESS</span>
+                                <span>ONLINE STORE</span>
+                            </div>
+
+                            <h3>Nafas Beauty</h3>
+
+                            <p>
+                                طراحی فروشگاه اینترنتی محصولات زیبایی
+                                با تمرکز بر ساختار صفحات، نمایش محصولات
+                                و تجربه خرید کاربر.
+                            </p>
+
+                            <div class="project-footer">
+                                <span>01 / DIGITAL COMMERCE</span>
+                                <span class="project-arrow" aria-hidden="true">↗</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-card project-card-reverse reveal">
+
+                        <div class="project-visual">
+
+                            <img
+                                src="images/jewelry.jpg"
+                                alt="تصویر پروژه گالری طلا و جواهرات"
+                                loading="lazy"
+                            >
+
+                            <span class="project-number">02</span>
+
+                            <span class="project-visual-label">
+                                FRONTEND / 2026
+                            </span>
+
+                        </div>
+
+                        <div class="project-details">
+
+                            <div class="project-meta">
+                                <span>HTML / CSS</span>
+                                <span>TAILWIND CSS</span>
+                            </div>
+
+                            <h3>Jewelry Gallery</h3>
+
+                            <p>
+                                طراحی رابط کاربری گالری طلا و جواهرات
+                                با چیدمان مینیمال، تایپوگرافی ترکیبی
+                                و توجه به نمایش محصولات.
+                            </p>
+
+                            <div class="project-footer">
+                                <span>02 / VISUAL EXPERIENCE</span>
+                                <span class="project-arrow" aria-hidden="true">↗</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-card reveal">
+
+                        <div class="project-visual">
+
+                            <img
+                                src="images/dental.jpg"
+                                alt="تصویر پروژه وب‌سایت کلینیک دندان‌پزشکی"
+                                loading="lazy"
+                            >
+
+                            <span class="project-number">03</span>
+
+                            <span class="project-visual-label">
+                                WEB DEVELOPMENT / 2026
+                            </span>
+
+                        </div>
+
+                        <div class="project-details">
+
+                            <div class="project-meta">
+                                <span>VITE</span>
+                                <span>TAILWIND / THREE.JS</span>
+                            </div>
+
+                            <h3>Dental Clinic</h3>
+
+                            <p>
+                                طراحی وب‌سایت کلینیک دندان‌پزشکی
+                                با رابط کاربری مدرن و تجربه بصری
+                                مبتنی بر المان سه‌بعدی.
+                            </p>
+
+                            <div class="project-footer">
+                                <span>03 / INTERACTIVE WEB</span>
+                                <span class="project-arrow" aria-hidden="true">↗</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
 
             </div>
 
+        </section>
 
-            <div class="projects-grid">
 
-                <article class="project-card">
+        <!-- Approach -->
+        <section class="approach section">
 
-                    <div class="project-image">
-                        <img
-                            src="images/nafas.jpg"
-                            alt="تصویر پروژه فروشگاه اینترنتی نفس"
-                            loading="lazy"
-                        >
+            <div class="container approach-layout">
 
-                        <span class="project-number">01</span>
-                    </div>
+                <div class="approach-heading reveal">
 
-                    <div class="project-info">
+                    <span class="section-index">04 / MY APPROACH</span>
 
-                        <div class="project-category">
-                            WORDPRESS / E-COMMERCE
+                    <h2>
+                        هر پروژه با
+                        <span>یک سؤال شروع می‌شود.</span>
+                    </h2>
+
+                </div>
+
+                <div class="approach-steps">
+
+                    <article class="approach-step reveal">
+                        <span>01</span>
+                        <div>
+                            <h3>درک مسئله</h3>
+                            <p>شناخت نیاز کاربر و هدف پروژه.</p>
                         </div>
+                    </article>
 
-                        <h3>Nafas Beauty</h3>
-
-                        <p>
-                            طراحی فروشگاه اینترنتی محصولات زیبایی
-                            با تمرکز بر تجربه خرید و ظاهر مدرن.
-                        </p>
-
-                    </div>
-
-                </article>
-
-
-                <article class="project-card">
-
-                    <div class="project-image">
-                        <img
-                            src="images/jewelry.jpg"
-                            alt="تصویر پروژه وب‌سایت گالری طلا و جواهرات"
-                            loading="lazy"
-                        >
-
-                        <span class="project-number">02</span>
-                    </div>
-
-                    <div class="project-info">
-
-                        <div class="project-category">
-                            HTML / CSS / TAILWIND
+                    <article class="approach-step reveal">
+                        <span>02</span>
+                        <div>
+                            <h3>طراحی ساختار</h3>
+                            <p>تبدیل ایده به ساختار قابل اجرا.</p>
                         </div>
+                    </article>
 
-                        <h3>Jewelry Gallery</h3>
-
-                        <p>
-                            طراحی وب‌سایت گالری طلا و جواهرات
-                            با ساختار مدرن و طراحی واکنش‌گرا.
-                        </p>
-
-                    </div>
-
-                </article>
-
-
-                <article class="project-card">
-
-                    <div class="project-image">
-                        <img
-                            src="images/dental.jpg"
-                            alt="تصویر پروژه وب‌سایت کلینیک دندان‌پزشکی"
-                            loading="lazy"
-                        >
-
-                        <span class="project-number">03</span>
-                    </div>
-
-                    <div class="project-info">
-
-                        <div class="project-category">
-                            FRONTEND / UI DESIGN
+                    <article class="approach-step reveal">
+                        <span>03</span>
+                        <div>
+                            <h3>پیاده‌سازی</h3>
+                            <p>ساخت، آزمایش و بهبود تجربه کاربری.</p>
                         </div>
+                    </article>
 
-                        <h3>Dental Clinic</h3>
-
-                        <p>
-                            طراحی رابط کاربری وب‌سایت کلینیک
-                            با تمرکز بر دسترسی آسان و ظاهر حرفه‌ای.
-                        </p>
-
-                    </div>
-
-                </article>
+                </div>
 
             </div>
 
@@ -349,51 +570,75 @@
 
 
         <!-- Contact -->
-
         <section class="contact section" id="contact">
 
-            <div class="section-top">
-                <span class="section-index">04 — CONTACT</span>
-                <span class="section-line"></span>
-            </div>
+            <div class="container">
 
-            <div class="contact-grid">
+                <div class="contact-panel reveal">
 
-                <div class="contact-text">
+                    <div class="contact-main">
 
-                    <span>LET'S WORK TOGETHER</span>
+                        <span class="section-index">05 / GET IN TOUCH</span>
 
-                    <h2>
-                        ایده‌ای داری؟
-                        <span>با هم بسازیم.</span>
-                    </h2>
+                        <p class="contact-kicker">HAVE A PROJECT IN MIND?</p>
 
-                    <p>
-                        برای همکاری، فرصت‌های شغلی یا صحبت
-                        درباره پروژه‌های جدید خوشحال می‌شوم
-                        با من در ارتباط باشید.
-                    </p>
+                        <h2>
+                            بیایید ایده بعدی
+                            <span>را بسازیم.</span>
+                        </h2>
+
+                        <p class="contact-description">
+                            برای همکاری، فرصت‌های شغلی یا گفت‌وگو
+                            درباره طراحی و توسعه وب، خوشحال می‌شوم
+                            از شما بشنوم.
+                        </p>
+
+                        <a
+                            href="mailto:your-email@example.com"
+                            class="button button-light"
+                        >
+                            ارسال ایمیل
+                            <span aria-hidden="true">↗</span>
+                        </a>
+
+                    </div>
+
+                    <div class="contact-side" aria-hidden="true">
+                        <span class="contact-monogram">MA.</span>
+                        <span class="contact-side-caption">LET'S CREATE SOMETHING GOOD.</span>
+                    </div>
 
                 </div>
 
 
-                <div class="contact-links">
+                <div class="contact-bottom">
 
-                    <a href="mahshadayari@gmail.com">
-                        <span>Email</span>
-                        <strong>Send me an email ↗</strong>
-                    </a>
+                    <div class="social-group">
 
-                    <a href="https://instagram.com/shadiweb.ir"
-                        target="_blank" rel="noopener noreferrer">
-                        <span>Instagram</span>
-                        <strong>@shadiweb.ir ↗</strong>
-                    </a>
+                        <a
+                            href="https://instagram.com/shadiweb.ir"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Instagram ↗
+                        </a>
 
-                    <a href="https://github.com/"
-                        target="_blank" rel="noopener noreferrer">
-                        <span>GitHub</span>
-                        <strong>View my GitHub ↗</strong>
+                        <a
+                            href="https://github.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            GitHub ↗
+                        </a>
+
+                        <a href="mailto:your-email@example.com">
+                            Email ↗
+                        </a>
+
+                    </div>
+
+                    <a href="#top" class="back-to-top">
+                        بازگشت به بالا ↑
                     </a>
 
                 </div>
@@ -406,20 +651,19 @@
 
 
     <!-- Footer -->
+    <footer class="site-footer">
 
-    <footer class="footer">
+        <div class="container footer-inner">
 
-        <a href="#home" class="footer-logo">
-            MA<span>.</span>
-        </a>
+            <a href="#top" class="footer-brand">MA.</a>
 
-        <p>
-            Designed & Created by Mahshad Aliyari © 2026
-        </p>
+            <p>
+                Designed & Developed by Mahshad Aliyari
+            </p>
 
-        <a href="#home" class="back-top">
-            BACK TO TOP ↑
-        </a>
+            <span>© <span id="currentYear">2026</span></span>
+
+        </div>
 
     </footer>
 
