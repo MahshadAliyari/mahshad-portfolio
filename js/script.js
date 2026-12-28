@@ -14,6 +14,13 @@ const yearElement = document.querySelector('#currentYear');
 
 const revealElements = document.querySelectorAll('.reveal');
 
+const lightbox = document.querySelector('#lightbox');
+const lightboxImage = document.querySelector('#lightboxImage');
+const lightboxTitle = document.querySelector('#lightboxTitle');
+const lightboxClose = document.querySelector('#lightboxClose');
+
+let lastFocusedElement = null;
+
 
 // ========================================
 // 02. MOBILE NAVIGATION
@@ -28,16 +35,22 @@ function openMenu() {
     menuToggle.setAttribute('aria-label', 'بستن منو');
 }
 
-function closeMenu() {
+function closeMenu(returnFocus = false) {
     if (!menuToggle || !navigation) return;
 
     navigation.classList.remove('is-open');
 
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'باز کردن منو');
+
+    if (returnFocus) {
+        menuToggle.focus();
+    }
 }
 
 function toggleMenu() {
+    if (!menuToggle) return;
+
     const isOpen =
         menuToggle.getAttribute('aria-expanded') === 'true';
 
@@ -53,18 +66,12 @@ if (menuToggle && navigation) {
     menuToggle.addEventListener('click', toggleMenu);
 
     navigationLinks.forEach((link) => {
-        link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
+        link.addEventListener('click', () => {
             closeMenu();
-            menuToggle.focus();
-        }
+        });
     });
 
     document.addEventListener('click', (event) => {
-
         const clickedNavigation =
             navigation.contains(event.target);
 
@@ -74,17 +81,13 @@ if (menuToggle && navigation) {
         if (!clickedNavigation && !clickedButton) {
             closeMenu();
         }
-
     });
 
     window.addEventListener('resize', () => {
-
         if (window.innerWidth > 700) {
             closeMenu();
         }
-
     });
-
 }
 
 
@@ -93,7 +96,6 @@ if (menuToggle && navigation) {
 // ========================================
 
 function updateScrollProgress() {
-
     if (!progressBar) return;
 
     const scrollTop = window.scrollY;
@@ -102,10 +104,9 @@ function updateScrollProgress() {
         document.documentElement.scrollHeight -
         window.innerHeight;
 
-    const progress =
-        pageHeight > 0
-            ? (scrollTop / pageHeight) * 100
-            : 0;
+    const progress = pageHeight > 0
+        ? (scrollTop / pageHeight) * 100
+        : 0;
 
     progressBar.style.width = `${progress}%`;
 }
@@ -114,6 +115,11 @@ window.addEventListener(
     'scroll',
     updateScrollProgress,
     { passive: true }
+);
+
+window.addEventListener(
+    'resize',
+    updateScrollProgress
 );
 
 updateScrollProgress();
@@ -128,7 +134,6 @@ const pageSections = document.querySelectorAll(
 );
 
 function setActiveLink(sectionId) {
-
     navigationLinks.forEach((link) => {
 
         const isActive =
@@ -141,9 +146,7 @@ function setActiveLink(sectionId) {
         } else {
             link.removeAttribute('aria-current');
         }
-
     });
-
 }
 
 if ('IntersectionObserver' in window) {
@@ -156,9 +159,7 @@ if ('IntersectionObserver' in window) {
                 if (entry.isIntersecting) {
                     setActiveLink(entry.target.id);
                 }
-
             });
-
         },
         {
             rootMargin: '-25% 0px -65% 0px',
@@ -169,7 +170,6 @@ if ('IntersectionObserver' in window) {
     pageSections.forEach((section) => {
         sectionObserver.observe(section);
     });
-
 }
 
 
@@ -177,9 +177,13 @@ if ('IntersectionObserver' in window) {
 // 05. REVEAL ON SCROLL
 // ========================================
 
+const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
+
 if (
     'IntersectionObserver' in window &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    !prefersReducedMotion
 ) {
 
     document.documentElement.classList.add('js-enabled');
@@ -194,11 +198,8 @@ if (
                     entry.target.classList.add('is-visible');
 
                     observer.unobserve(entry.target);
-
                 }
-
             });
-
         },
         {
             threshold: 0.12
@@ -219,41 +220,158 @@ if (
 if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-const lightboxTitle = document.getElementById("lightboxTitle");
-const lightboxClose = document.getElementById("lightboxClose");
 
-document.querySelectorAll(".project-view").forEach(button => {
-  button.addEventListener("click", () => {
-    lightboxImage.src = button.dataset.preview;
-    lightboxImage.alt = button.dataset.title;
-    lightboxTitle.textContent = button.dataset.title;
 
-    lightbox.classList.add("active");
-    lightbox.setAttribute("aria-hidden", "false");
-    document.body.classList.add("lightbox-open");
+// ========================================
+// 07. PROJECT LIGHTBOX
+// ========================================
+
+function openLightbox(button) {
+
+    if (
+        !lightbox ||
+        !lightboxImage ||
+        !lightboxTitle ||
+        !lightboxClose
+    ) {
+        return;
+    }
+
+    const imagePath = button.dataset.preview;
+    const imageTitle = button.dataset.title;
+
+    if (!imagePath || !imageTitle) {
+        return;
+    }
+
+    lastFocusedElement = button;
+
+    lightboxImage.src = imagePath;
+    lightboxImage.alt = imageTitle;
+    lightboxTitle.textContent = imageTitle;
+
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+
+    document.body.classList.add('lightbox-open');
 
     lightboxClose.focus();
-  });
-});
-
-function closeLightbox() {
-  lightbox.classList.remove("active");
-  lightbox.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("lightbox-open");
 }
 
-lightboxClose.addEventListener("click", closeLightbox);
 
-lightbox.addEventListener("click", event => {
-  if (event.target === lightbox) {
-    closeLightbox();
-  }
+function closeLightbox() {
+
+    if (
+        !lightbox ||
+        !lightbox.classList.contains('active')
+    ) {
+        return;
+    }
+
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+
+    document.body.classList.remove('lightbox-open');
+
+    if (lightboxImage) {
+        lightboxImage.removeAttribute('src');
+    }
+
+    if (lastFocusedElement) {
+        lastFocusedElement.focus();
+        lastFocusedElement = null;
+    }
+}
+
+
+// Connect project buttons
+
+const projectButtons = document.querySelectorAll('.project-view');
+
+projectButtons.forEach((button) => {
+
+    button.addEventListener('click', () => {
+        openLightbox(button);
+    });
+
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && lightbox.classList.contains("active")) {
-    closeLightbox();
-  }
+
+// Close button
+
+if (lightboxClose) {
+    lightboxClose.addEventListener(
+        'click',
+        closeLightbox
+    );
+}
+
+
+// Close by clicking outside the image
+
+if (lightbox) {
+
+    lightbox.addEventListener('click', (event) => {
+
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+
+    });
+
+}
+
+
+// ========================================
+// 08. KEYBOARD ACCESSIBILITY
+// ========================================
+
+document.addEventListener('keydown', (event) => {
+
+    // Close Lightbox with Escape
+    if (
+        event.key === 'Escape' &&
+        lightbox?.classList.contains('active')
+    ) {
+        closeLightbox();
+        return;
+    }
+
+    // Close Mobile Menu with Escape
+    if (
+        event.key === 'Escape' &&
+        navigation?.classList.contains('is-open')
+    ) {
+        closeMenu(true);
+        return;
+    }
+
+    // Keep keyboard focus inside Lightbox
+    if (
+        event.key === 'Tab' &&
+        lightbox?.classList.contains('active')
+    ) {
+
+        const focusableElements = [
+            lightboxClose
+        ].filter(Boolean);
+
+        if (focusableElements.length === 0) {
+            return;
+        }
+
+        const firstElement = focusableElements[0];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+            event.preventDefault();
+            firstElement.focus();
+        } else if (
+            !event.shiftKey &&
+            document.activeElement === firstElement
+        ) {
+            event.preventDefault();
+            firstElement.focus();
+        }
+    }
+
 });
